@@ -28,7 +28,7 @@ jobs:
   # paths-ignore of pull_request looks at the whole diff of the pull request, so a later push of only .md files
   # still runs everything; this job compares the push with the head before it
   changes:
-    uses: ALERTua/ci-workflows/.github/workflows/changes.yml@v4.2.0
+    uses: ALERTua/ci-workflows/.github/workflows/changes.yml@v4.3.0
     permissions:
       contents: read # checkout of the history for the diff
 
@@ -107,7 +107,7 @@ jobs:
   dependabot-merge:
     needs: [test, test-lowest]
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.2.0
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.3.0
     permissions:
       contents: write # merge of the pull request
       pull-requests: write # merge of the pull request
